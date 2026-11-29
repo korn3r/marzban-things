@@ -6,9 +6,12 @@ mkdir -p /etc/letsencrypt/renewal-hooks/post
 mkdir -p /etc/letsencrypt/renewal-hooks/pre
 
 ```
-open_port.sh (скрипт открытия порта на фаерволе) -> /etc/letsencrypt/renewal-hooks/pre
-close_port.sh (скрипт закрытия порта на фаерволе) -> /etc/letsencrypt/renewal-hooks/post
-concat.sh (скрипт объединения сертификата в один файл для хапрокси) -> /etc/letsencrypt/renewal-hooks/deploy
+open_port.sh (скрипт открытия порта на фаерволе) -> /etc/letsencrypt/renewal-hooks/pre  
+
+close_port.sh (скрипт закрытия порта на фаерволе) -> /etc/letsencrypt/renewal-hooks/post  
+
+concat.sh (скрипт объединения сертификата в один файл для хапрокси) -> /etc/letsencrypt/renewal-hooks/deploy  
+
 
 nftables чисто для примера. если используется другой фаервол, то в open_port.sh и close_port.sh вписать команды для открытия и соответственно закрытия порта 80.
 
@@ -20,7 +23,7 @@ certbot автоматически подхватит pre и post хуки (т.�
 
 когда сертификат выпущен положить еще refresh.sh (скрипт обновления сертификатов в хапрокси через Dataplane API без перезагрузки) в /etc/letsencrypt/renewal-hooks/post
 
-## Обратите внимание на пути с скриптах
+## Обратите внимание на пути в скриптах
 Скрипты расчитаны на расположение контейнера в /opt/haproxy, при необходимости исправьте пути.
 Так же нужно не забыть исправить имена доменов на свои. Конфиг хапрокси в целом больше для примера, в нем 2 домена. Если нужен один, просто удалите лишнее. Обратите внимание что в refresh.sh указаны имена crl-store и алиасы из конфига хапрокси. Не забудьте поменять, если они у вас другие.
 
