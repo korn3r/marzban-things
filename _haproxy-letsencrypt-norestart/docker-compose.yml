@@ -1,0 +1,43 @@
+services:
+    haproxy:
+        image: haproxy:latest
+        restart: always
+        container_name: haproxy
+        network_mode: host
+        volumes:
+            - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+            - nginx-sock:/opt/run/nginx/:rw
+            - /opt/run/ttyd:/opt/run/ttyd:rw
+            - ./admin/:/opt/admin/:rw
+            - ./certs/:/etc/haproxy/certs/:ro
+        ulimits:
+            nofile:
+                soft: 250000
+                hard: 250000
+
+    nginx:
+        image: nginx:mainline-alpine
+        restart: always
+        volumes:
+            - ./nginx.conf:/etc/nginx/nginx.conf:ro
+            - ./log/:/var/log/nginx/:rw
+            - nginx-sock:/opt/run/nginx/:rw
+        network_mode: none
+        container_name: nginx
+        ulimits:
+            nofile:
+                soft: 1000
+                hard: 1000
+        deploy:
+            resources:
+                limits:
+                    cpus: '0.1'
+                    memory: 100m
+
+volumes:
+    nginx-sock:
+        driver: local
+        driver_opts:
+            type: tmpfs
+            device: tmpfs
+            o: size=4k,nosuid,nodev
