@@ -1,5 +1,5 @@
 ## Расчитано на установленный на хосте certbot
-после установки certbot создать папки 
+после установки certbot (и socat ) создать папки 
 ```
 mkdir -p /etc/letsencrypt/renewal-hooks/deploy
 mkdir -p /etc/letsencrypt/renewal-hooks/post
